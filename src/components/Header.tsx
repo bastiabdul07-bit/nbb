@@ -10,7 +10,9 @@ import { useBag } from './bag/BagProvider'
 import { SPRING, SPRING_SNAPPY } from '@/lib/motion'
 
 const NAV = [
-  { href: '/shop', label: 'Shop' },
+  // "Available now" rather than "Shop": the catalogue is the ready-made stock
+  // that ships immediately, as distinct from /custom.
+  { href: '/shop', label: 'Available now' },
   { href: '/custom', label: 'Custom' },
   { href: '/sizing', label: 'Sizing' },
   { href: '/how-to', label: 'How to' },

@@ -27,7 +27,7 @@ const POLICY = [
   },
   {
     title: 'Sizing',
-    body: 'Sets are made to the sizes you give us, so measure carefully using the sizing chart, or send us your measurements and we will work them out with you. Between two sizes, always round up.',
+    body: 'Sets are made to the sizes you give us, so measure carefully using the sizing chart, or send us your measurements and we will work them out with you. Between two sizes, always size up.',
   },
   {
     title: 'Free application kit',

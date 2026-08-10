@@ -60,7 +60,7 @@ export function Inspiration({
       <SectionHeading
         eyebrow="Custom sets"
         title="Need inspiration?"
-        subtitle={`Every set here was painted for someone else. Request one as it is, change the shape and colours, or bring your own idea entirely — custom sets take ${SITE.turnaroundDays} days.`}
+        subtitle={`Every set here was painted for someone else. Request one as it is, change the shape and colours, or bring your nail dreams to life — custom sets take ${SITE.turnaroundDays} days.`}
         centered
       />
 

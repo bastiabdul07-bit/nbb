@@ -20,7 +20,7 @@ export const FAQS: readonly Faq[] = [
   },
   {
     q: 'How do I know my size?',
-    a: 'Put a strip of tape over the widest part of each bare nail, mark the sides, and measure between the marks in millimetres. Match the number to our size chart — a 10mm pinky is a size 7. Do all ten fingers, and if you fall between sizes, round up.',
+    a: 'Put a strip of tape over the widest part of each bare nail, mark the sides, and measure between the marks in millimetres. Match the number to our size chart, eg. a 10mm pinky is a size 7. Do all ten fingers, and if you fall between sizes, size up.',
   },
   {
     q: 'Can I have a name or a fully custom design?',

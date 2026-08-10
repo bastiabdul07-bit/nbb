@@ -15,7 +15,7 @@ export default function CustomPage() {
     <>
       <PageHeading
         eyebrow="Custom"
-        title="Bring your own idea"
+        title="Bring your nail dreams to life"
         subtitle={`Send us the design you have in mind — a screenshot, a Pinterest save, or just a description — and we paint it for you in ${SITE.turnaroundDays} days.`}
       />
 

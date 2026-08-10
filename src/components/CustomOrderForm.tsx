@@ -85,7 +85,7 @@ export function CustomOrderForm() {
         {/* ── The brief ───────────────────────────────────────────────── */}
         <div className="glass rounded-[2rem] p-7 sm:p-10">
           <Field
-            label="Your design"
+            label="Your inspo"
             hint={`Up to ${MAX_REFERENCES} photos`}
             help="Screenshots, Pinterest saves, a photo of a set you loved — anything. You'll attach them in WhatsApp; nothing is uploaded from this page."
           >
@@ -159,7 +159,7 @@ export function CustomOrderForm() {
             </div>
           </Field>
 
-          <Field label="Describe it" hint="Optional" className="mt-9">
+          <Field label="Additional descriptions" hint="Optional" className="mt-9">
             <textarea
               value={idea}
               onChange={(e) => setIdea(e.target.value.slice(0, 400))}

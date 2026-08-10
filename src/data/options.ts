@@ -9,7 +9,12 @@
  * Wording matches how Nailed by B describes sets on Catlog.
  */
 
-export const SHAPES = ['Square', 'Almond', 'Almondetto', 'Coffin', 'Stiletto'] as const
+/**
+ * Order matters — this is the order the picker renders in, running roughly from
+ * squarest to most tapered. Every entry needs a matching outline in
+ * `SHAPE_PATHS` (lib/nail-shapes.ts); the Record type enforces that.
+ */
+export const SHAPES = ['Square', 'Almond', 'Almondetto', 'Stiletto', 'Coffin', 'Oval'] as const
 export const LENGTHS = ['Extra Short', 'Short', 'Medium', 'Long'] as const
 /** Matches the size sets on Nailed by B's own measuring chart. */
 export const SIZES = ['XS', 'S', 'M', 'L', 'Custom'] as const

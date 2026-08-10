@@ -17,8 +17,8 @@ export function NailTip({ className, shape = 'almond' }: { className?: string; s
   const paths = {
     // Rounded point.
     almond: 'M12 1c5 0 9 6 9 13 0 6-4 9-9 9s-9-3-9-9C3 7 7 1 12 1Z',
-    // Tapered with a flat tip.
-    coffin: 'M7 1h10l3 13-2 9H6l-2-9L7 1Z',
+    // Tapered with a flat tip, curved off at the cuticle like the others.
+    coffin: 'M7 1h10l3 13-1.4 7C18.2 22.9 15.4 23.6 12 23.6s-6.2-.7-6.6-2.6L4 14 7 1Z',
     // Straight sides, soft corners.
     square: 'M6 1h12a2 2 0 0 1 2 2v17a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V3a2 2 0 0 1 2-2Z',
   }

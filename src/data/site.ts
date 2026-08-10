@@ -35,7 +35,7 @@ export const HOW_IT_WORKS = [
   {
     step: '01',
     title: 'Ready-made or custom',
-    body: 'Ready-made sets are painted already and ship right away. Custom sets are painted for you — pick a design to start from, or bring your own idea.',
+    body: 'Ready-made sets are painted already and ship right away. Custom sets are painted for you — pick a design to start from, or bring your nail dreams to life.',
   },
   {
     step: '02',

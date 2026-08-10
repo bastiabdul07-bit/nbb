@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 /** Steps as written on Nailed by B's own measuring chart. */
 const STEPS = [
   'Place a strip of tape or tissue over the widest part of your bare nail.',
-  'Use a pen to mark the sides of your nail.',
+  'Use a pen to mark the sides of your nail bed.',
   'Measure the length between those two marks, in millimetres.',
-  'Match it to the chart and note the size for ALL ten fingers — a 10mm pinky is a size 7 pinky.',
+  'Match it to the chart and note the size for ALL ten fingers, eg. a 10mm pinky is a size 7 pinky.',
 ]
 
 /** Size number to nail-bed width, straight off the chart. */
@@ -67,8 +67,8 @@ export default function SizingPage() {
                   ))}
                 </ol>
                 <p className="mt-6 rounded-2xl bg-blue-600/8 px-5 py-4 text-sm leading-relaxed text-ink-soft">
-                  <strong className="font-semibold text-ink">Between two sizes?</strong> Round up.
-                  A slightly wide press-on can be filed to fit; a narrow one never will.
+                  <strong className="font-semibold text-ink">Between two sizes?</strong> Size up.
+                  A slightly wide press-on can be filed to fit. A smaller size never will.
                 </p>
               </div>
             </Reveal>
