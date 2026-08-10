@@ -7,7 +7,7 @@ import { useReducedMotion } from './useReducedMotion'
 /**
  * Momentum scrolling. Mounted once in the root layout.
  *
- * Lenis is skipped entirely under reduced motion — hijacking the scroll is
+ * Lenis is skipped entirely under reduced motion - hijacking the scroll is
  * exactly what that preference is asking us not to do.
  */
 export function SmoothScroll() {

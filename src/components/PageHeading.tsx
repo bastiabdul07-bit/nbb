@@ -7,7 +7,11 @@ export function PageHeading({
   subtitle,
 }: {
   eyebrow?: string
-  title: string
+  /**
+   * A plain string reveals word by word. Pass a node instead when a page needs
+   * to decorate part of the title, and handle its own reveal.
+   */
+  title: string | React.ReactNode
   subtitle?: string
 }) {
   return (
@@ -20,7 +24,7 @@ export function PageHeading({
         </Reveal>
       )}
       <h1 className="mt-3 font-display text-5xl font-bold tracking-[-0.03em] text-ink sm:text-6xl">
-        <RevealWords text={title} />
+        {typeof title === 'string' ? <RevealWords text={title} /> : title}
       </h1>
       {subtitle && (
         <Reveal delay={0.15}>

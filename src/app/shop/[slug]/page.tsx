@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: product.name,
     description: product.blurb,
     openGraph: {
-      title: `${product.name} — Nailed by B`,
+      title: `${product.name} · Nailed by B`,
       description: product.blurb,
       images: [{ url: primaryImage(product) }],
     },

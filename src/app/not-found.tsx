@@ -10,7 +10,7 @@ export default function NotFound() {
           Nothing here
         </h1>
         <p className="mt-3 text-base text-ink-soft">
-          That page doesn&apos;t exist — but the designs do.
+          That page doesn&apos;t exist, but the designs do.
         </p>
         <Link
           href="/shop"

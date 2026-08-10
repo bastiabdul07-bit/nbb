@@ -28,8 +28,8 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE.name} — Handmade press-on nails in Ghana`,
-    template: `%s — ${SITE.name}`,
+    default: `${SITE.name}: handmade press-on nails in Ghana`,
+    template: `%s · ${SITE.name}`,
   },
   description: SITE.description,
   keywords: [
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     'Nailed by B',
   ],
   openGraph: {
-    title: `${SITE.name} — ${SITE.tagline}`,
+    title: `${SITE.name} · ${SITE.tagline}`,
     description: SITE.description,
     url: SITE_URL,
     siteName: SITE.name,

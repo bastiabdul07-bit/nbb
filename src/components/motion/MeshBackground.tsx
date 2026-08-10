@@ -1,77 +1,60 @@
 'use client'
 
-import { motion, useMotionValue, useSpring, useTransform, useScroll } from 'motion/react'
-import { useEffect } from 'react'
 import { Clouds } from './Clouds'
-import { useFinePointer, useReducedMotion } from './useReducedMotion'
 
 /**
  * The sky the whole site sits on.
  *
  * Three layers, back to front:
- *   1. a vertical gradient — cool blue at the top easing to a warm horizon,
+ *   1. a vertical gradient - cool blue at the top easing to a warm horizon,
  *      which is what stops a blue page from feeling cold;
- *   2. soft colour blooms in peach, lilac, mint and blue, drifting slowly and
- *      parallaxing with scroll and pointer. These are the pops of colour, kept
- *      heavily blurred so they read as light rather than as shapes;
+ *   2. soft colour blooms in peach, lilac, mint and blue, drifting slowly.
+ *      These are the pops of colour, soft enough to read as light rather than
+ *      as shapes;
  *   3. drifting clouds.
  *
  * Fixed and pointer-events-none, so it never interferes with content above it.
+ *
+ * Everything here animates through CSS keyframes on the compositor. There is
+ * deliberately no JavaScript driving it: the blooms used to carry spring-driven
+ * pointer parallax, which wrote transforms to five huge elements on every
+ * pointermove - and none of it was ever visible, because the drift keyframes
+ * set `transform` too and a CSS animation outranks an inline style. It was pure
+ * cost on the one interaction where the site could least afford it.
  */
+
+/** Soft round bloom: full-strength core, easing to nothing at the edge. */
+const bloom = (rgb: string, alpha: number) =>
+  `radial-gradient(closest-side, rgba(${rgb},${alpha}), rgba(${rgb},${alpha * 0.55}) 45%, rgba(${rgb},0) 100%)`
+
 export function MeshBackground() {
-  const reduced = useReducedMotion()
-  const fine = useFinePointer()
-
-  // Pointer parallax, normalised to roughly -1..1 around the viewport centre.
-  const px = useMotionValue(0)
-  const py = useMotionValue(0)
-  const sx = useSpring(px, { stiffness: 40, damping: 20 })
-  const sy = useSpring(py, { stiffness: 40, damping: 20 })
-
-  useEffect(() => {
-    if (reduced || !fine) return
-    const onMove = (e: PointerEvent) => {
-      px.set((e.clientX / window.innerWidth - 0.5) * 2)
-      py.set((e.clientY / window.innerHeight - 0.5) * 2)
-    }
-    window.addEventListener('pointermove', onMove, { passive: true })
-    return () => window.removeEventListener('pointermove', onMove)
-  }, [px, py, reduced, fine])
-
-  const { scrollYProgress } = useScroll()
-  const scrollShift = useTransform(scrollYProgress, [0, 1], [0, -160])
-
-  const near = useTransform(sx, (v) => v * 40)
-  const nearY = useTransform(sy, (v) => v * 40)
-  const far = useTransform(sx, (v) => v * -18)
-  const farY = useTransform(sy, (v) => v * -18)
-
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       {/* Sky: cool at the top, warming toward the horizon. */}
       <div className="absolute inset-0 bg-[linear-gradient(178deg,#dbe9fb_0%,#eaf1fd_28%,#f6f7fc_58%,#fdf1e8_88%,#fdeee1_100%)]" />
 
-      {/* Colour blooms. Blurred past recognition on purpose — they tint the
-          light rather than sitting on the page as shapes. */}
-      <motion.div
-        style={{ x: near, y: nearY, top: '-12%', left: '-6%' }}
-        className="mesh-blob animate-drift-a h-[52vw] w-[52vw] bg-blue-300/50"
+      {/* Colour blooms: they tint the light rather than sitting on the page as
+          shapes. Colours are the palette's blue-300, lilac-300, mint-200,
+          peach-300 and blush-200. */}
+      <div
+        style={{ top: '-12%', left: '-6%', backgroundImage: bloom('169,199,238', 0.5) }}
+        className="mesh-blob animate-drift-a h-[52vw] w-[52vw]"
       />
-      <motion.div
-        style={{ x: far, y: farY, top: '8%', right: '-10%' }}
-        className="mesh-blob animate-drift-b h-[42vw] w-[42vw] bg-lilac-300/45"
+      <div
+        style={{ top: '8%', right: '-10%', backgroundImage: bloom('200,184,233', 0.45) }}
+        className="mesh-blob animate-drift-b h-[42vw] w-[42vw]"
       />
-      <motion.div
-        style={{ x: near, y: scrollShift, top: '46%', left: '-8%' }}
-        className="mesh-blob animate-drift-b h-[40vw] w-[40vw] bg-mint-200/45"
+      <div
+        style={{ top: '46%', left: '-8%', backgroundImage: bloom('198,235,225', 0.45) }}
+        className="mesh-blob animate-drift-b h-[40vw] w-[40vw]"
       />
-      <motion.div
-        style={{ x: far, y: farY, bottom: '-14%', right: '4%' }}
-        className="mesh-blob animate-drift-a h-[48vw] w-[48vw] bg-peach-300/50"
+      <div
+        style={{ bottom: '-14%', right: '4%', backgroundImage: bloom('248,200,163', 0.5) }}
+        className="mesh-blob animate-drift-a h-[48vw] w-[48vw]"
       />
-      <motion.div
-        style={{ x: near, y: nearY, bottom: '2%', left: '26%' }}
-        className="mesh-blob animate-drift-b h-[30vw] w-[30vw] bg-blush-200/45"
+      <div
+        style={{ bottom: '2%', left: '26%', backgroundImage: bloom('251,213,221', 0.45) }}
+        className="mesh-blob animate-drift-b h-[30vw] w-[30vw]"
       />
 
       <Clouds />

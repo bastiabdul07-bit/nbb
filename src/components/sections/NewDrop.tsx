@@ -21,7 +21,7 @@ const DECOR = [
 ]
 
 /**
- * The reference design's "New Our Dish" — one hero product, oversized.
+ * The reference design's "New Our Dish" - one hero product, oversized.
  *
  * Picks the priciest ready-made set rather than naming a slug, so it can't
  * break when the catalogue is regenerated from Catlog.
@@ -48,7 +48,7 @@ export function NewDrop() {
             <motion.div style={reduced ? undefined : { scale, rotate }} className="relative">
               <Image
                 src={primaryImage(product)}
-                alt={`${product.name} — ${product.blurb}`}
+                alt={`${product.name}: ${product.blurb}`}
                 width={640}
                 height={640}
                 className="product-orb aspect-square w-full"

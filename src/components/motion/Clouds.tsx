@@ -40,7 +40,7 @@ type CloudSpec = {
  * blooms behind them; a tinted cloud just muddies both.
  *
  * Kept faint and heavily blurred so they sit *in* the background rather than on
- * it — you should notice the sky has depth without ever looking at a cloud.
+ * it - you should notice the sky has depth without ever looking at a cloud.
  * Depth comes from three things moving together: nearer clouds are bigger,
  * faster and slightly sharper; distant ones are small, slow and hazy.
  */
@@ -59,7 +59,7 @@ const CLOUDS: readonly CloudSpec[] = [
  * The cloud layer. Sits inside the fixed sky background, so it scrolls with
  * nothing and simply drifts.
  *
- * Under reduced motion the clouds are still drawn — they're part of the look —
+ * Under reduced motion the clouds are still drawn - they're part of the look -
  * but they stop moving.
  */
 export function Clouds() {

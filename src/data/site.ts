@@ -1,8 +1,8 @@
 /**
  * Brand copy and trading details.
  *
- * Everything here now comes from the business's own sources — the Instagram
- * profile and the Catlog storefront (nailed-by-b.catlog.shop) — rather than
+ * Everything here now comes from the business's own sources - the Instagram
+ * profile and the Catlog storefront (nailed-by-b.catlog.shop) - rather than
  * placeholders. Delivery zones, the refund policy, opening hours and the
  * delivery timeline are all as configured in Catlog.
  */
@@ -15,18 +15,18 @@ export const SITE = {
   subtitle: 'Custom, handmade press-on nails, jewellery and nail care products',
   description:
     'Handmade soft-gel press-on nails, jewellery and nail care, made in Ghana. Ready-made sets ship right away; custom sets are painted to order.',
-  /** From the Instagram bio — applies to custom, made-to-order sets. */
+  /** From the Instagram bio - applies to custom, made-to-order sets. */
   turnaroundDays: 4,
   /** Catlog `extra_info.delivery_timeline`. */
   deliveryDays: 2,
   /**
-   * Trading since 2017 — earlier than the Instagram and Catlog accounts, which
+   * Trading since 2017 - earlier than the Instagram and Catlog accounts, which
    * were both opened in 2021. Don't "correct" this back from those sources.
    */
   since: 2017,
   location: 'Accra, Ghana',
   address: 'Salem Estate, Malejor, Greater Accra',
-  /** Catlog opening hours — the same every day. */
+  /** Catlog opening hours - the same every day. */
   hours: '8:00am – 8:00pm, daily',
   deliveryLocations: 'Nationwide and international',
 } as const
@@ -35,7 +35,7 @@ export const HOW_IT_WORKS = [
   {
     step: '01',
     title: 'Ready-made or custom',
-    body: 'Ready-made sets are painted already and ship right away. Custom sets are painted for you — pick a design to start from, or bring your nail dreams to life.',
+    body: 'Ready-made sets are painted already and ship right away. Custom sets are painted for you: pick a design to start from, or bring your nail dreams to life.',
   },
   {
     step: '02',
@@ -56,7 +56,7 @@ export const HOW_IT_WORKS = [
 
 /**
  * The delivery zones exactly as configured in Catlog. Rates are not published
- * there — they're confirmed when the order is placed.
+ * there - they're confirmed when the order is placed.
  */
 export const DELIVERY_ZONES = [
   'Legon, Madina, Adenta, Oyarifa, Amrahia, Oyibi & environs',
@@ -66,7 +66,7 @@ export const DELIVERY_ZONES = [
   'Outside Greater Accra',
 ] as const
 
-/** Free with every set — the customer picks one when ordering. */
+/** Free with every set - the customer picks one when ordering. */
 export const APPLICATION_KITS = [
   'Free glue kit',
   'Free sticky tabs kit',

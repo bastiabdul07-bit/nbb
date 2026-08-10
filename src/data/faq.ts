@@ -8,7 +8,7 @@ export type Faq = { q: string; a: string }
 export const FAQS: readonly Faq[] = [
   {
     q: "What's the difference between ready-made and custom?",
-    a: 'Ready-made sets are already painted and sitting on the shelf — they ship as soon as your order is confirmed, in the size and shape listed on the product. Custom sets are painted for you from scratch, in any shape, length and design you like, and take 4 days.',
+    a: 'Ready-made sets are already painted and sitting on the shelf. They ship as soon as your order is confirmed, in the size and shape listed on the product. Custom sets are painted for you from scratch, in any shape, length and design you like, and take 4 days.',
   },
   {
     q: 'How long does an order take?',
@@ -16,7 +16,7 @@ export const FAQS: readonly Faq[] = [
   },
   {
     q: 'Are they really reusable?',
-    a: 'Yes. Remove them gently, clean the underside, and store them back in their case. Cared for properly a set comes out of the box again and again — that is the whole point of soft gel over acrylic.',
+    a: 'Yes. Remove them gently, clean the underside, and store them back in their case. Cared for properly a set comes out of the box again and again, which is the whole point of soft gel over acrylic.',
   },
   {
     q: 'How do I know my size?',
@@ -28,22 +28,22 @@ export const FAQS: readonly Faq[] = [
   },
   {
     q: 'Can I get a ready-made design in a different shape?',
-    a: 'Yes — any design can be made in any shape or length. A ready-made set comes as listed, but we can repaint that design to your shape and size as a custom order.',
+    a: 'Yes, any design can be made in any shape or length. A ready-made set comes as listed, but we can repaint that design to your shape and size as a custom order.',
   },
   {
     q: 'What comes with my set?',
-    a: 'A free application kit with every set — your choice of a glue kit, a sticky tabs kit, or both if you are ordering several sets. Tell us which you would like when you order.',
+    a: 'A free application kit with every set: your choice of a glue kit, a sticky tabs kit, or both if you are ordering several sets. Tell us which you would like when you order.',
   },
   {
     q: 'Where do you deliver, and how much is it?',
-    a: 'Nationwide and international. Greater Accra is split into zones — Legon/Madina/Adenta, Dzorwulu/Weija/Spintex, Teshie/Osu/Accra Central, and Sakumono/Tema/Kasoa — with separate rates outside Greater Accra. Rates are confirmed when you order.',
+    a: 'Nationwide and international. Greater Accra is split into zones: Legon/Madina/Adenta, Dzorwulu/Weija/Spintex, Teshie/Osu/Accra Central, and Sakumono/Tema/Kasoa, with separate rates outside Greater Accra. Rates are confirmed when you order.',
   },
   {
     q: 'Do you accept returns?',
-    a: 'No — every set is handmade, and custom sets are made to your measurements, so returns and refunds are not accepted. If you are unhappy with your order in any way, message us and we will make it right.',
+    a: 'No. Every set is handmade, and custom sets are made to your measurements, so returns and refunds are not accepted. If you are unhappy with your order in any way, message us and we will make it right.',
   },
   {
     q: 'Do you sell wholesale?',
-    a: 'Yes — we supply resellers. Message us on WhatsApp for bulk pricing and minimum order quantities.',
+    a: 'Yes, we supply resellers. Message us on WhatsApp for bulk pricing and minimum order quantities.',
   },
 ]

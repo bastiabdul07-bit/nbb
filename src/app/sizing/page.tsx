@@ -47,7 +47,7 @@ export default function SizingPage() {
       <PageHeading
         eyebrow="Sizing"
         title="Measure once"
-        subtitle="Two minutes with a strip of tape and a ruler, and you never have to think about it again — send us your ten numbers and we keep them on file."
+        subtitle="Two minutes with a strip of tape and a ruler, and you never have to think about it again. Send us your ten numbers and we keep them on file."
       />
 
       <div className="mx-auto mt-16 max-w-7xl px-5 sm:px-8">
@@ -133,7 +133,7 @@ export default function SizingPage() {
                 className="w-full rounded-2xl"
               />
               <figcaption className="px-3 py-4 text-center text-xs text-ink-soft">
-                Save this to your phone — it&apos;s the same chart we use.
+                Save this to your phone. It&apos;s the same chart we use.
               </figcaption>
             </figure>
           </Reveal>
@@ -144,7 +144,7 @@ export default function SizingPage() {
             <h2 className="font-display text-lg font-bold text-ink">Want a custom size?</h2>
             <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-ink-soft">
               Measure your nails and send us the numbers. You can include a photo of your bare
-              nails for reference too — we&apos;ll size the set exactly to your hands.
+              nails for reference too, and we&apos;ll size the set exactly to your hands.
             </p>
           </div>
         </Reveal>

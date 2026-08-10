@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     'Wholesale press-on nails from Nailed by B. Bulk pricing for salons, boutiques and resellers in Ghana.',
 }
 
-/** ⚠ PLACEHOLDER — replace with the real terms from the Wholesale highlight. */
+/** ⚠ PLACEHOLDER: replace with the real terms from the Wholesale highlight. */
 const POINTS = [
   {
     title: 'Who it is for',
@@ -18,19 +18,19 @@ const POINTS = [
   },
   {
     title: 'Minimum order',
-    body: '⚠ PLACEHOLDER — confirm the minimum quantity from the Wholesale highlight.',
+    body: '⚠ PLACEHOLDER: confirm the minimum quantity from the Wholesale highlight.',
   },
   {
     title: 'Pricing',
-    body: '⚠ PLACEHOLDER — confirm the wholesale tiers from the Wholesale highlight.',
+    body: '⚠ PLACEHOLDER: confirm the wholesale tiers from the Wholesale highlight.',
   },
   {
     title: 'Lead time',
-    body: '⚠ PLACEHOLDER — bulk orders take longer than the standard 4-day turnaround. Confirm the real figure.',
+    body: '⚠ PLACEHOLDER: bulk orders take longer than the standard 4-day turnaround. Confirm the real figure.',
   },
   {
     title: 'Branding',
-    body: '⚠ PLACEHOLDER — confirm whether sets can ship unbranded or with reseller packaging.',
+    body: '⚠ PLACEHOLDER: confirm whether sets can ship unbranded or with reseller packaging.',
   },
 ]
 

@@ -37,7 +37,7 @@ export function useReducedMotion(): boolean {
   return useMediaQuery('(prefers-reduced-motion: reduce)')
 }
 
-/** True only on devices with a real pointer — gates the cursor and tilt effects. */
+/** True only on devices with a real pointer - gates the cursor and tilt effects. */
 export function useFinePointer(): boolean {
   return useMediaQuery('(hover: hover) and (pointer: fine)')
 }

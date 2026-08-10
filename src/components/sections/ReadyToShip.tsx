@@ -12,7 +12,7 @@ import { featuredSet } from '@/lib/featured'
 const PREVIEW = 6
 
 /**
- * Ready-made stock — the things that ship immediately, as opposed to the custom
+ * Ready-made stock - the things that ship immediately, as opposed to the custom
  * sets above that are painted to order. Shows a slice of the press-ons, with the
  * other categories surfaced as links rather than a wall of 56 cards.
  */
@@ -30,7 +30,7 @@ export function ReadyToShip() {
       <SectionHeading
         eyebrow="Ready-made"
         title="In stock, ships right away"
-        subtitle="Already painted and sitting on the shelf — no waiting, no measuring conversation. Just pick one."
+        subtitle="Already painted and sitting on the shelf: no waiting, no measuring conversation. Just pick one."
         centered
       />
 

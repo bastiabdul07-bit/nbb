@@ -51,7 +51,7 @@ export function Header() {
         className="fixed inset-x-0 top-0 z-30 border-b backdrop-blur-xl"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
-          <Link href="/" aria-label="Nailed by B — home" data-cursor="hide">
+          <Link href="/" aria-label="Nailed by B home" data-cursor="hide">
             <Logo />
           </Link>
 

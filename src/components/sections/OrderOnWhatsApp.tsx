@@ -12,13 +12,13 @@ import { useReducedMotion } from '../motion/useReducedMotion'
 /**
  * Replaces the reference design's "available on Android and iOS" section.
  *
- * The phone plays out the exact conversation a customer will have — which both
+ * The phone plays out the exact conversation a customer will have - which both
  * animates and explains the ordering model, so nobody has to wonder what
  * "order on WhatsApp" actually means.
  */
 const SCRIPT = [
   { from: 'them' as const, text: "Hi Nailed by B! I'd like to order:" },
-  { from: 'them' as const, text: '1. Midnight Chrome — Almond, Long, Size M — GHS 300\n2. Starstruck — Square, Medium, Size M — GHS 250\n\nTotal: GHS 550' },
+  { from: 'them' as const, text: '1. Midnight Chrome (Almond, Long, Size M) - GHS 300\n2. Starstruck (Square, Medium, Size M) - GHS 250\n\nTotal: GHS 550' },
   { from: 'us' as const, text: 'Hey love! Got it 💅🏾 Where are we delivering to?' },
   { from: 'us' as const, text: 'Ready in 4 days.' },
 ]
@@ -37,7 +37,7 @@ export function OrderOnWhatsApp() {
     return () => timers.forEach(window.clearTimeout)
   }, [inView, reduced])
 
-  // Under reduced motion the whole conversation is simply present — derived,
+  // Under reduced motion the whole conversation is simply present - derived,
   // so there's no state write just to skip an animation.
   const shown = reduced ? SCRIPT.length : typed
 
@@ -59,8 +59,8 @@ export function OrderOnWhatsApp() {
             </Reveal>
             <Reveal delay={0.16}>
               <p className="mt-5 max-w-md text-base leading-relaxed text-ink-soft">
-                Add the sets you want, tap send, and everything — designs, shapes, sizes and
-                total — arrives already written out. Then we take it from there, the same way
+                Add the sets you want, tap send, and everything (designs, shapes, sizes and
+                total) arrives already written out. Then we take it from there, the same way
                 we always have.
               </p>
             </Reveal>

@@ -35,7 +35,7 @@ export function CountUp({
   }, [inView, value, duration, reduced])
 
   // Derived rather than stored: under reduced motion, or before the element has
-  // scrolled into view, there's nothing to animate — so no state to set.
+  // scrolled into view, there's nothing to animate - so no state to set.
   const display = reduced ? value : animated
 
   return (

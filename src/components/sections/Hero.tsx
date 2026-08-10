@@ -112,7 +112,7 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Product stage — six sets orbiting, each rotating to the front in turn. */}
+        {/* Product stage - six sets orbiting, each rotating to the front in turn. */}
         <div
           ref={stageRef}
           onPointerMove={onMove}

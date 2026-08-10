@@ -13,7 +13,7 @@ import { InstagramIcon } from '../icons'
  * *same* element up via layoutId rather than cross-fading into a copy.
  */
 export function Gallery() {
-  // Custom work rather than catalogue stock — this section is the portfolio.
+  // Custom work rather than catalogue stock - this section is the portfolio.
   const tiles = [
     ...INSPIRATION.map((d) => ({ src: d.image, alt: d.name })),
     { src: '/images/lifestyle/on-hand.jpg', alt: 'Press-ons worn on the hand' },

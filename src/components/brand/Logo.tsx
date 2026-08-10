@@ -6,7 +6,7 @@
  * redraw exactly: a black polish bottle with a tapered cap, "N / BY / B" stacked
  * in white on the body, over two soft blue blobs.
  *
- * Being vector also means the cap can lift on hover — see `animateCap`.
+ * Being vector also means the cap can lift on hover - see `animateCap`.
  */
 export function LogoMark({
   className,

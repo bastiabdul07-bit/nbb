@@ -12,7 +12,7 @@ import { CATEGORY_ACCENT } from '@/lib/accents'
 /**
  * Catalogue card.
  *
- * The photo is the product — it's what someone actually buys from — so it gets
+ * The photo is the product - it's what someone actually buys from - so it gets
  * the top of the card at full width and a square crop, and everything else is
  * secondary to it. The blurb is deliberately small and clamped to a single line:
  * enough to disambiguate two similar sets, not enough to compete with the image.

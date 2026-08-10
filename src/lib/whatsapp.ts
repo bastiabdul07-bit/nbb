@@ -23,7 +23,7 @@ export function buildWhatsAppUrl(message: string): string {
  * follow-up questions. The trailing blanks are deliberate: they prompt the
  * customer to fill in the two things we never collect on-site.
  *
- * Only ready-made stock reaches this — custom sets are quoted, not bought.
+ * Only ready-made stock reaches this - custom sets are quoted, not bought.
  */
 export function formatOrderMessage(items: BagItem[], note?: string): string {
   if (items.length === 0) {
@@ -32,7 +32,7 @@ export function formatOrderMessage(items: BagItem[], note?: string): string {
 
   const lines = items.map((item, i) => {
     const qty = item.qty > 1 ? ` ×${item.qty}` : ''
-    return `${i + 1}. ${item.name}${qty} — ${formatPrice(item.priceGhs * item.qty)}`
+    return `${i + 1}. ${item.name}${qty} - ${formatPrice(item.priceGhs * item.qty)}`
   })
 
   const total = items.reduce((sum, item) => sum + item.priceGhs * item.qty, 0)
@@ -56,7 +56,7 @@ export function formatSingleItemMessage(item: BagItem): string {
 }
 
 /**
- * Custom sets aren't bought off the shelf — they're requested, quoted and painted.
+ * Custom sets aren't bought off the shelf - they're requested, quoted and painted.
  * Until the custom ordering flow is built, "Request this design" opens WhatsApp
  * with the design named and the customer's choices carried across.
  */
@@ -82,7 +82,7 @@ export function formatCustomRequest(opts: {
     opts.shape && `Shape: ${opts.shape}`,
     opts.length && `Length: ${opts.length}`,
     opts.size && `Size: ${opts.size}`,
-    opts.customName && `Name on nails: ${opts.customName}`,
+    opts.customName && `Name on order package: ${opts.customName}`,
     opts.neededBy && `Needed by: ${opts.neededBy}`,
   ].filter(Boolean)
 

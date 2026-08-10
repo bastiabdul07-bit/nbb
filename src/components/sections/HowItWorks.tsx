@@ -9,17 +9,17 @@ import { accentAt } from '@/lib/accents'
 
 /**
  * Step icons, drawn as raw path data so each stroke can be animated with
- * `pathLength` — Motion handles the stroke-dasharray/offset maths, but only on
+ * `pathLength` - Motion handles the stroke-dasharray/offset maths, but only on
  * the path elements themselves, which is why these aren't the shared icons.
  */
 const ICON_PATHS: readonly (readonly string[])[] = [
-  // Pick — a polish bottle
+  // Pick - a polish bottle
   ['M11 5h10a2 2 0 0 1 2 2v14a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6V7a2 2 0 0 1 2-2Z', 'M9 13h14'],
-  // Measure — a ruler
+  // Measure - a ruler
   ['M3 11h26a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z', 'M8 11v5M14 11v7M20 11v5M26 11v7'],
-  // Send — a chat bubble
+  // Send - a chat bubble
   ['M27 15.5c0 5.2-4.9 9.5-11 9.5a13 13 0 0 1-3.3-.4L6 27l1.6-4.6A9 9 0 0 1 5 15.5C5 10.3 9.9 6 16 6s11 4.3 11 9.5Z'],
-  // Delivered — a van
+  // Delivered - a van
   ['M3 9h15v13H3z', 'M18 13h6l4 4v5h-10z', 'M9 21.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z', 'M23 21.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z'],
 ]
 

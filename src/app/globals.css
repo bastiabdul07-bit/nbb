@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 /*
-  Nailed by B — the blues come from the brand's own logo: a black polish bottle
+  Nailed by B - the blues come from the brand's own logo: a black polish bottle
   reading "N BY B" over a pale periwinkle and a deep royal blue blob.
 
   The rest of the palette is built around that blue rather than competing with it:
 
-    peach   — blue's direct complement, so it's the strongest pop available and
+    peach - blue's direct complement, so it's the strongest pop available and
               the one that makes the blues look bluer. Used sparingly.
-    blush   — a softened peach, for warmth without shouting.
-    lilac   — analogous to periwinkle, so it blends into the sky and reads dreamy.
-    mint    — split-complement, the cool pop; sits between sky and horizon.
-    gold    — kept from the brand for sparkle and stars.
+    blush - a softened peach, for warmth without shouting.
+    lilac - analogous to periwinkle, so it blends into the sky and reads dreamy.
+    mint - split-complement, the cool pop; sits between sky and horizon.
+    gold - kept from the brand for sparkle and stars.
 
   Everything is desaturated a step or two from its pure form. That's what keeps a
   six-colour palette elegant rather than childish: lots of hues, low chroma.
@@ -90,13 +90,23 @@ html.lenis body {
 }
 
 /* ---------------------------------------------------------------------------
-   Mesh background — four drifting radial blobs, the spine of the whole design.
+   Mesh background - four drifting radial blobs, the spine of the whole design.
    Rendered once in the root layout and parallaxed from React.
 --------------------------------------------------------------------------- */
+/*
+  Colour blooms.
+
+  The softness is a radial gradient, NOT filter: blur(). A blurred circle looks
+  the same but costs enormously more: the layer expands by several times the
+  blur radius on every side, and any animation that changes size forces the
+  whole thing to be re-blurred each frame. Five of these at blur(80px) covered
+  three times the viewport and were the single biggest cost on the page.
+
+  A gradient rasterizes once and then only ever gets moved by the compositor.
+*/
 .mesh-blob {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(80px);
   will-change: transform;
 }
 
@@ -119,7 +129,7 @@ html.lenis body {
 
    Each cloud crosses the full viewport width and is duplicated one screen-width
    behind itself, so the pair loops seamlessly: by the time the leader exits
-   right, its twin has taken its place. Very slow, very low contrast — it should
+   right, its twin has taken its place. Very slow, very low contrast - it should
    register as calm rather than as something moving.
 --------------------------------------------------------------------------- */
 @keyframes cloud-drift {
@@ -158,7 +168,7 @@ html.lenis body {
   border: 1px solid color-mix(in srgb, white 12%, transparent);
 }
 
-/* Product photos float as circles with a soft contact shadow — the reference
+/* Product photos float as circles with a soft contact shadow - the reference
    design's "plate" treatment, which also hides that the sources are low-res. */
 .product-orb {
   border-radius: 9999px;

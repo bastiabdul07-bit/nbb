@@ -3,7 +3,16 @@
 import { AnimatePresence, motion } from 'motion/react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { LENGTHS, SHAPES, SIZES, type Length, type Shape, type Size } from '@/data/options'
+import {
+  LENGTHS,
+  SHAPES,
+  SIZES,
+  lengthsFor,
+  nearestLength,
+  type Length,
+  type Shape,
+  type Size,
+} from '@/data/options'
 import { NailShapePreview, ShapeSelector } from './NailShapeMorph'
 import { Magnetic } from './motion/MagneticButton'
 import { WhatsAppIcon } from './icons'
@@ -18,7 +27,7 @@ type Reference = { id: string; name: string; url: string }
 /**
  * The custom brief.
  *
- * Reference photos are previewed locally and never uploaded — this site is a
+ * Reference photos are previewed locally and never uploaded - this site is a
  * static export with no backend, and a wa.me link cannot carry attachments
  * either. So the flow is honest about it: pick your references here, the
  * message tells B how many are coming, and you attach them in the chat that
@@ -34,6 +43,19 @@ export function CustomOrderForm() {
   const [neededBy, setNeededBy] = useState('')
   const [sent, setSent] = useState(false)
   const fileInput = useRef<HTMLInputElement>(null)
+
+  const allowedLengths = lengthsFor(shape)
+
+  /**
+   * Changing shape can invalidate the chosen length - Stiletto doesn't come
+   * Short. Nudge to the closest available length rather than leaving an
+   * impossible pair selected. Done here rather than in an effect so there's no
+   * frame where the form shows a combination that can't be made.
+   */
+  function chooseShape(next: Shape) {
+    setShape(next)
+    setLength((current) => nearestLength(current, next))
+  }
 
   // Object URLs are a leak if they outlive the component.
   useEffect(() => {
@@ -87,7 +109,7 @@ export function CustomOrderForm() {
           <Field
             label="Your inspo"
             hint={`Up to ${MAX_REFERENCES} photos`}
-            help="Screenshots, Pinterest saves, a photo of a set you loved — anything. You'll attach them in WhatsApp; nothing is uploaded from this page."
+            help="Screenshots, Pinterest saves, a photo of a set you loved. Anything works. You'll attach them in WhatsApp; nothing is uploaded from this page."
           >
             <div className="mt-3">
               <input
@@ -171,13 +193,23 @@ export function CustomOrderForm() {
 
           <Field label="Shape" className="mt-9">
             <div className="mt-2">
-              <ShapeSelector shapes={SHAPES} value={shape} onChange={setShape} layoutId="custom-shape" />
+              <ShapeSelector shapes={SHAPES} value={shape} onChange={chooseShape} layoutId="custom-shape" />
             </div>
           </Field>
 
-          <Field label="Length" className="mt-7">
+          <Field
+            label="Length"
+            hint={allowedLengths.length < LENGTHS.length ? `${shape}: ${allowedLengths.join(', ')}` : undefined}
+            className="mt-7"
+          >
             <div className="mt-2">
-              <Segmented options={LENGTHS} value={length} onChange={setLength} layoutId="custom-length" />
+              <Segmented
+                options={LENGTHS}
+                value={length}
+                onChange={setLength}
+                layoutId="custom-length"
+                unavailable={(l) => !allowedLengths.includes(l)}
+              />
             </div>
           </Field>
 
@@ -196,12 +228,12 @@ export function CustomOrderForm() {
           </Field>
 
           <div className="mt-7 grid gap-5 sm:grid-cols-2">
-            <Field label="Name on nails" hint="Optional">
+            <Field label="Name on order package" hint="Optional">
               <input
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value.slice(0, 12))}
                 maxLength={12}
-                placeholder="Kwaku"
+                placeholder="Baaba"
                 className="mt-2 w-full rounded-2xl border border-ink/12 bg-white px-4 py-3 font-display text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-600/15"
               />
             </Field>
@@ -222,7 +254,8 @@ export function CustomOrderForm() {
             <div className="flex items-center gap-5">
               <div className="relative shrink-0">
                 <div className="absolute inset-0 rounded-full bg-gradient-to-br from-blue-300/50 to-blue-600/30 blur-2xl" />
-                <NailShapePreview shape={shape} className="relative h-32 w-24 drop-shadow-xl" />
+                {/* 2:3 to match VIEW_BOX, or a long tip letterboxes. */}
+                <NailShapePreview shape={shape} length={length} className="relative h-36 w-24 drop-shadow-xl" />
               </div>
               <div className="min-w-0">
                 <p className="font-display text-lg font-bold text-ink">Your set</p>
@@ -273,7 +306,7 @@ export function CustomOrderForm() {
                   exit={{ opacity: 0 }}
                   className="mt-4 rounded-2xl bg-blue-600/10 px-4 py-3 text-xs leading-relaxed text-blue-700"
                 >
-                  WhatsApp is open — now attach your {refs.length} photo
+                  WhatsApp is open. Now attach your {refs.length} photo
                   {refs.length > 1 ? 's' : ''} in the chat. They&apos;re still on your device;
                   this page never uploaded them.
                 </motion.p>
@@ -323,28 +356,37 @@ function Segmented<T extends string>({
   value,
   onChange,
   layoutId,
+  unavailable,
 }: {
   options: readonly T[]
   value: T
   onChange: (v: T) => void
   layoutId: string
+  /** Rendered but not selectable - shown greyed so the full range stays visible. */
+  unavailable?: (opt: T) => boolean
 }) {
   return (
     <div className="inline-flex flex-wrap gap-1 rounded-full border border-ink/10 bg-white/60 p-1">
-      {options.map((opt) => (
-        <button
-          key={opt}
-          onClick={() => onChange(opt)}
-          data-cursor="hide"
-          aria-pressed={value === opt}
-          className="relative rounded-full px-4 py-2 font-display text-xs font-semibold uppercase tracking-[0.08em] transition-colors"
-        >
-          {value === opt && (
-            <motion.span layoutId={layoutId} transition={SPRING} className="absolute inset-0 rounded-full bg-ink" />
-          )}
-          <span className={`relative ${value === opt ? 'text-white' : 'text-ink-soft'}`}>{opt}</span>
-        </button>
-      ))}
+      {options.map((opt) => {
+        const off = unavailable?.(opt) ?? false
+        return (
+          <button
+            key={opt}
+            onClick={() => !off && onChange(opt)}
+            disabled={off}
+            data-cursor="hide"
+            aria-pressed={value === opt}
+            className={`relative rounded-full px-4 py-2 font-display text-xs font-semibold uppercase tracking-[0.08em] transition-colors ${
+              off ? 'cursor-not-allowed opacity-35' : ''
+            }`}
+          >
+            {value === opt && (
+              <motion.span layoutId={layoutId} transition={SPRING} className="absolute inset-0 rounded-full bg-ink" />
+            )}
+            <span className={`relative ${value === opt ? 'text-white' : 'text-ink-soft'}`}>{opt}</span>
+          </button>
+        )
+      })}
     </div>
   )
 }

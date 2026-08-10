@@ -48,7 +48,7 @@ export default function AboutPage() {
             </Reveal>
             <Reveal delay={0.14}>
               <p>
-                Every set is soft gel, painted by hand in {SITE.location} after you order — leopard
+                Every set is soft gel, painted by hand in {SITE.location} after you order: leopard
                 print, chrome cat-eye, sculpted roses, hand-lettered names. Nothing is
                 mass-produced, and nothing is made before someone asks for it.
               </p>
@@ -57,7 +57,7 @@ export default function AboutPage() {
               <p>
                 Soft gel is lighter and more flexible than acrylic, so a set sits flush and feels
                 like your own nails. Looked after properly, it goes back in its case and comes out
-                again — which is the point.
+                again, which is the point.
               </p>
             </Reveal>
 

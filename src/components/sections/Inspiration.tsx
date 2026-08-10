@@ -14,7 +14,7 @@ import { ArrowIcon } from '../icons'
 /**
  * The reference design's "Top List" rail, repurposed.
  *
- * These are custom sets already made for other customers — shown as a starting
+ * These are custom sets already made for other customers - shown as a starting
  * point rather than stock. Implemented as a native scroll-snap rail so it keeps
  * touch momentum and stays keyboard accessible; the arrows just scroll it.
  */
@@ -60,7 +60,7 @@ export function Inspiration({
       <SectionHeading
         eyebrow="Custom sets"
         title="Need inspiration?"
-        subtitle={`Every set here was painted for someone else. Request one as it is, change the shape and colours, or bring your nail dreams to life — custom sets take ${SITE.turnaroundDays} days.`}
+        subtitle={`Every set here was painted for someone else. Request one as it is, change the shape and colours, or bring your nail dreams to life. Custom sets take ${SITE.turnaroundDays} days.`}
         centered
       />
 

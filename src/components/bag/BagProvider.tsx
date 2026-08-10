@@ -32,7 +32,7 @@ const Ctx = createContext<BagContext | null>(null)
 
 /**
  * Ready-made sets are single physical items with fixed specs, so the slug alone
- * identifies a line. (Custom sets never enter the bag — they're quoted first.)
+ * identifies a line. (Custom sets never enter the bag - they're quoted first.)
  */
 function makeKey(i: Omit<BagItem, 'key' | 'qty'>): string {
   return i.slug

@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useMotionValue } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { useFinePointer, useReducedMotion } from './useReducedMotion'
-import { NAIL_TIP, SHAPE_PATHS } from '@/lib/nail-shapes'
+import { NAIL_TIP_X, nailPath, tipY } from '@/lib/nail-shapes'
 
 /**
  * Desktop-only custom cursor: a stiletto nail tip trailing fairy dust.
@@ -17,11 +17,22 @@ import { NAIL_TIP, SHAPE_PATHS } from '@/lib/nail-shapes'
  * cost, not elegance. See `draw` and the pointermove handler for the specifics.
  */
 
-/** Rendered nail size, and the factor that maps the 80×100 shape box onto it. */
+/**
+ * Medium, not Long. The picker's lengths are sized for a nail on a hand; at
+ * Long a stiletto is a thin spike, which reads badly at 30px and puts the
+ * hotspot a long way from the visual mass of the cursor.
+ */
+const CURSOR_SHAPE = 'Stiletto' as const
+const CURSOR_LENGTH = 'Medium' as const
+const CURSOR_NAIL = nailPath(CURSOR_SHAPE, CURSOR_LENGTH)
+
+/** Rendered nail size, and the factor that maps the shape box onto it. */
 const NAIL_W = 30
 const K = NAIL_W / 80
-const TIP_X = NAIL_TIP.x * K
-const TIP_Y = NAIL_TIP.y * K
+// Derived, never hardcoded: the tip moves whenever the length table or the
+// taper bonus changes, and a stale value here misplaces the click point.
+const TIP_X = NAIL_TIP_X * K
+const TIP_Y = tipY(CURSOR_SHAPE, CURSOR_LENGTH) * K
 
 /** Tilt that aims the tip up-left, the way a pointer arrow does. */
 const TILT = -32
@@ -31,18 +42,17 @@ const TILT = -32
 /**
  * Glow colours as raw RGB triples, taken from the palette in globals.css.
  * Canvas can't read the CSS custom properties, so these are the one place in
- * the app where those hues are duplicated — keep them in step by hand.
+ * the app where those hues are duplicated - keep them in step by hand.
  *
- * The pale steps, drawn additively — motes bloom where they overlap instead of
- * stacking into flat dots. Deliberately low-contrast against the light sky.
+ * Drawn additively, so motes bloom where they overlap instead of stacking into
+ * flat dots. Pastels chosen from the mid steps rather than the palest: additive
+ * blending on a light sky washes a colour out, and the very pale tints vanish.
  */
 const DUST: readonly [number, number, number][] = [
-  [123, 163, 226], // blue-400
-  [155, 131, 214], // lilac-500
-  [88, 189, 164], // mint-500
-  [242, 171, 122], // peach-400
-  [232, 128, 154], // blush-500
-  [232, 207, 135], // gold-soft
+  [246, 185, 199], // blush-300, pink
+  [248, 200, 163], // peach-300, orange
+  [159, 220, 205], // mint-300
+  [232, 207, 135], // gold-soft, yellow
 ]
 
 /** Px the pointer travels between motes. */
@@ -52,14 +62,18 @@ const SPAWN_STEP = 5
  * old ceiling was reached routinely during exactly the movement that felt
  * laggy, and cost scales linearly with the count.
  */
-const MAX_MOTES = 160
-const LIFE_MS = 900
+const MAX_MOTES = 110
+/**
+ * Tail length is roughly pointer speed x lifetime, so this is the dial for how
+ * far the trail reaches back. Short enough to stay close to the cursor.
+ */
+const LIFE_MS = 620
 
 /**
  * Every mote appearance is drawn once into an offscreen canvas at startup, then
  * blitted with drawImage.
  *
- * The previous version built a fresh radial gradient per mote per frame — with
+ * The previous version built a fresh radial gradient per mote per frame - with
  * 220 motes at 60fps that's 13,000 gradient objects a second, all garbage. A
  * mote's look never changes over its life; only its size and alpha do, and
  * drawImage handles both.
@@ -67,7 +81,7 @@ const LIFE_MS = 900
  * Measured on this frame's work (software rasterization, 220 motes, 1440×900):
  * gradient-per-mote at dpr 2 cost ~37ms/frame; sprite blits at dpr 1.5 cost
  * ~7ms. Canvas2D defers rasterization, so those numbers only appear if you
- * force a flush — timing the calls alone reports ~2ms and is meaningless.
+ * force a flush - timing the calls alone reports ~2ms and is meaningless.
  *
  * 18 sprites: six hues × (plain, star, star rotated). Baking two star angles in
  * keeps the sparkle varied without a ctx.rotate per mote per frame.
@@ -177,8 +191,15 @@ function draw(
   if (prev) ctx.clearRect(prev.x, prev.y, prev.w, prev.h)
   if (motes.length === 0) return null
 
-  // Additive blending is what makes overlapping motes bloom instead of muddy.
-  ctx.globalCompositeOperation = 'lighter'
+  /*
+    Normal blending, not additive.
+
+    Additive looks lovely with saturated colours on a dark ground, but it ADDS
+    to what is behind it, and a pastel on this light sky sums straight past 255:
+    every one of pink, orange, mint and yellow resolves to pure white, so the
+    trail loses its colour entirely. Painting over the background keeps each
+    hue distinct, which is the whole point of a coloured trail.
+  */
 
   let x0 = Infinity
   let y0 = Infinity
@@ -199,9 +220,14 @@ function draw(
     m.vx *= 0.985
     m.vy *= 0.985
 
-    // Fade in over the first tenth of life, out over the rest, and twinkle.
-    const fade = Math.min(1, t * 10) * (1 - t) ** 1.6
-    const a = fade * (0.65 + 0.35 * Math.sin(now * 0.012 + m.phase))
+    // Fade in over the first tenth of life, then ease out over the rest. The
+    // exponent shapes the tail: above 1 it thins away progressively instead of
+    // ending at a visible edge.
+    const fade = Math.min(1, t * 10) * (1 - t) ** 1.8
+    // Twinkle settles as a mote ages, so the end of the tail is a smooth fade
+    // rather than a flicker.
+    const twinkle = 1 - 0.35 * (1 - t) * (0.5 - 0.5 * Math.sin(now * 0.012 + m.phase))
+    const a = fade * twinkle
     if (a <= 0.01) continue
 
     // Sprite spans the mote's full glow, so this is the old radius * 3, doubled.
@@ -220,7 +246,6 @@ function draw(
   }
 
   ctx.globalAlpha = 1
-  ctx.globalCompositeOperation = 'source-over'
 
   if (x0 === Infinity) return null
 
@@ -287,7 +312,7 @@ export function Cursor() {
       dirty = draw(ctx, motes, performance.now(), w, h, dirty)
       // Stop dead when the dust is gone. An always-on rAF costs a wake-up and a
       // canvas clear every frame for the entire time the page is open, which is
-      // most of a session — the pointer is usually still.
+      // most of a session - the pointer is usually still.
       if (motes.length === 0) {
         running = false
         return
@@ -308,7 +333,7 @@ export function Cursor() {
       // closest() walks the ancestor chain, and pointermove fires up to 120×/s.
       // The element under the pointer changes far less often than the pointer
       // moves, so only re-resolve the cursor state when the target actually
-      // changes — this skips the walk and the setState on almost every event.
+      // changes - this skips the walk and the setState on almost every event.
       if (e.target !== lastTarget) {
         lastTarget = e.target
         const el = (e.target as Element | null)?.closest?.('[data-cursor]')
@@ -386,7 +411,7 @@ export function Cursor() {
       <canvas ref={canvasRef} className="absolute inset-0" />
 
       <motion.div style={{ x, y, opacity }} className="absolute left-0 top-0 will-change-transform">
-        {/* Shifts the nail so its tip — not its bounding box — sits on the
+        {/* Shifts the nail so its tip - not its bounding box - sits on the
             pointer, leaving the rotation below to pivot around that same point. */}
         <div style={{ transform: `translate(${-TIP_X}px, ${-TIP_Y}px)` }}>
           <motion.svg
@@ -405,7 +430,7 @@ export function Cursor() {
               </linearGradient>
             </defs>
             <path
-              d={SHAPE_PATHS.Stiletto}
+              d={CURSOR_NAIL}
               fill="url(#cursor-nail)"
               stroke="white"
               strokeWidth="3"

@@ -68,7 +68,7 @@ export function BagDrawer() {
               <div className="flex flex-1 flex-col items-center justify-center gap-3 px-8 text-center">
                 <p className="font-display text-base font-semibold">Your bag is empty</p>
                 <p className="text-sm text-ink-soft">
-                  Add the sets you like — they become one WhatsApp message when you&apos;re ready.
+                  Add the sets you like. They become one WhatsApp message when you&apos;re ready.
                 </p>
               </div>
             ) : (

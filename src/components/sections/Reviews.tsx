@@ -6,7 +6,7 @@ import { StarIcon } from '../icons'
 import { useReducedMotion } from '../motion/useReducedMotion'
 
 /**
- * Renders nothing until src/data/reviews.ts has real entries — see the note in
+ * Renders nothing until src/data/reviews.ts has real entries - see the note in
  * that file. Once it does, this becomes a paused-on-hover infinite marquee.
  */
 export function Reviews() {

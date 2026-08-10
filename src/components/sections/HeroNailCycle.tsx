@@ -11,7 +11,7 @@ const COUNT = 6
 const STEP_ANGLE = 360 / COUNT
 const INTERVAL_MS = 3600
 const DURATION = 1.15
-/** easeInOutCubic — symmetric, so the travel around the ellipse is legible. */
+/** easeInOutCubic - symmetric, so the travel around the ellipse is legible. */
 const ORBIT_EASE = [0.65, 0, 0.35, 1] as const
 
 /** Base orb width, as a percentage of the square stage. */
@@ -45,7 +45,7 @@ function pickSix(): Product[] {
  *
  * A single motion value holds the ring's angle in degrees, and every set derives
  * its own position, scale and depth from it with `useTransform`. Because the
- * *angle* is what animates — not the x/y directly — each set follows the actual
+ * *angle* is what animates - not the x/y directly - each set follows the actual
  * curve of the ellipse rather than cutting the chord between two positions.
  *
  * One transform per element, all of it motion-owned. An earlier version rotated

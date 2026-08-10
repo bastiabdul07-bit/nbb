@@ -110,8 +110,8 @@ export function FloatingDecor({ specs }: { specs: readonly FloatSpec[] }) {
 }
 
 /**
- * Preset scatter for the hero. Deliberately spread across the palette — one
- * element per hue — so the colour reads as intentional rather than as a blue
+ * Preset scatter for the hero. Deliberately spread across the palette - one
+ * element per hue - so the colour reads as intentional rather than as a blue
  * page with stray accents.
  */
 export const HERO_DECOR: readonly FloatSpec[] = [

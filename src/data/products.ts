@@ -1,5 +1,5 @@
 /**
- * THE CATALOGUE — GENERATED FILE, DO NOT EDIT BY HAND.
+ * THE CATALOGUE - GENERATED FILE, DO NOT EDIT BY HAND.
  *
  * Regenerate with:  node scripts/fetch-catlog.mjs
  *
@@ -7,7 +7,7 @@
  * prices, categories, descriptions and photos all come from there, so add or
  * change stock in Catlog and re-run the script.
  *
- * Everything here is READY-MADE — real stock that ships right away. The custom
+ * Everything here is READY-MADE - real stock that ships right away. The custom
  * sets shown under "Need inspiration?" are hand-curated separately in
  * src/data/inspiration.ts, because they are not purchasable stock.
  *
@@ -62,7 +62,7 @@ export type Product = {
   /**
    * Fixed attributes of this physical set, lifted from the Catlog description.
    * Ready-made sets are already made, so these describe it rather than offering
-   * a choice — any design can be remade in another shape as a custom order.
+   * a choice - any design can be remade in another shape as a custom order.
    */
   specs: ProductSpecs
   available: boolean

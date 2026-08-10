@@ -8,7 +8,7 @@ import { SPRING } from '@/lib/motion'
 import { WhatsAppIcon } from './icons'
 
 /**
- * Card for a custom design — a sibling of ProductCard, and laid out the same way
+ * Card for a custom design - a sibling of ProductCard, and laid out the same way
  * so the two never look like different components on the same page. No price and
  * no add-to-bag: these are examples of work, not stock, so the action is a
  * pre-filled WhatsApp request naming the design.

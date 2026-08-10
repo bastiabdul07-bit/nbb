@@ -19,11 +19,11 @@ const POLICY = [
   },
   {
     title: 'Returns & refunds',
-    body: `${REFUND_POLICY} Every set is handmade, and custom sets are made to your measurements, which is why returns aren't possible — but if something is wrong, tell us and we will sort it out.`,
+    body: `${REFUND_POLICY} Every set is handmade, and custom sets are made to your measurements, which is why returns aren't possible. If something is wrong, tell us and we will sort it out.`,
   },
   {
     title: 'Payment',
-    body: 'Orders are confirmed over WhatsApp. Nothing is charged on this website — this site only puts your order together and hands it over. Card payment is available through Paystack, and mobile money on request.',
+    body: 'Orders are confirmed over WhatsApp. Nothing is charged on this website. This site only puts your order together and hands it over. Card payment is available through Paystack, and mobile money on request.',
   },
   {
     title: 'Sizing',
@@ -31,7 +31,7 @@ const POLICY = [
   },
   {
     title: 'Free application kit',
-    body: `Every set comes with a free application kit — you choose which: ${APPLICATION_KITS.slice(0, 3).join('; ')}. Say which you'd like when you order.`,
+    body: `Every set comes with a free application kit, and you choose which: ${APPLICATION_KITS.slice(0, 3).join('; ')}. Say which you'd like when you order.`,
   },
 ]
 
@@ -41,7 +41,7 @@ export default function PolicyPage() {
       <PageHeading
         eyebrow="The small print"
         title="Policy & delivery"
-        subtitle="Everything worth knowing before you order — turnaround, where we deliver, payment, and what happens if something goes wrong."
+        subtitle="Everything worth knowing before you order: turnaround, where we deliver, payment, and what happens if something goes wrong."
       />
 
       <div className="mx-auto mt-16 max-w-7xl px-5 sm:px-8">
@@ -77,7 +77,7 @@ export default function PolicyPage() {
                   ['Delivery', `About ${SITE.deliveryDays} days`],
                   ['Hours', SITE.hours],
                   ['Based in', SITE.address],
-                  ['Returns', 'Not accepted — message us if there is a problem'],
+                  ['Returns', 'Not accepted; message us if there is a problem'],
                 ].map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-6 border-b border-ink/5 pb-3 last:border-0">
                     <dt className="shrink-0 text-ink-soft">{k}</dt>

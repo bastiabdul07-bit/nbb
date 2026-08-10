@@ -9,7 +9,7 @@ import { ENQUIRY_MESSAGES } from '@/lib/whatsapp'
 
 export const metadata: Metadata = {
   title: 'Reviews & nailfies',
-  description: 'Real sets, worn by real customers — Nailed by B press-on nails.',
+  description: 'Real sets, worn by real customers. Nailed by B press-on nails.',
 }
 
 export default function ReviewsPage() {
@@ -49,7 +49,7 @@ export default function ReviewsPage() {
 
       <WhatsAppCta
         title="Wore a set? Send us a photo."
-        body="We love seeing them out in the world — and yours might end up here."
+        body="We love seeing them out in the world, and yours might end up here."
         message={ENQUIRY_MESSAGES.general}
         label="Send us your nailfie"
       />

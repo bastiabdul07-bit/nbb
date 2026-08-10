@@ -55,7 +55,7 @@ export function ProductDetail({ product }: { product: Product }) {
             >
               <Image
                 src={images[active]}
-                alt={`${product.name} — ${product.blurb}`}
+                alt={`${product.name}: ${product.blurb}`}
                 width={720}
                 height={720}
                 priority
@@ -135,7 +135,7 @@ export function ProductDetail({ product }: { product: Product }) {
                 <Link href="/sizing" className="text-blue-600 underline underline-offset-2">
                   Check your size
                 </Link>{' '}
-                — or ask for this design in any other shape as a custom set.
+                or ask for this design in any other shape as a custom set.
               </p>
             </Reveal>
           )}
@@ -168,14 +168,14 @@ export function ProductDetail({ product }: { product: Product }) {
                     className="inline-flex items-center gap-2.5 rounded-full bg-blue-600 px-7 py-4 font-display text-sm font-semibold text-white shadow-lg shadow-blue-600/25"
                   >
                     <WhatsAppIcon className="h-5 w-5" />
-                    Sold out — ask for it as a custom set
+                    Sold out: ask for it as a custom set
                   </a>
                 </Magnetic>
               )}
             </div>
 
             <ul className="mt-8 space-y-2 text-sm text-ink-soft">
-              <li>· In stock — dispatched as soon as your order is confirmed</li>
+              <li>· In stock, dispatched as soon as your order is confirmed</li>
               <li>· Free application kit included, your choice at checkout</li>
               <li>· Nothing is charged on this site; you confirm on WhatsApp</li>
             </ul>

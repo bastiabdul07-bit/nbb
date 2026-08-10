@@ -4,7 +4,7 @@ import type { CategoryKey } from '@/data/products'
  * One accent hue per shop category, so the catalogue picks up colour that
  * actually means something instead of decorating at random.
  *
- * Class strings are written out in full rather than composed — Tailwind only
+ * Class strings are written out in full rather than composed - Tailwind only
  * generates classes it can find as literal text in the source.
  */
 export type Accent = {
@@ -52,7 +52,7 @@ export const CATEGORY_ACCENT: Record<CategoryKey, Accent> = {
 }
 
 /**
- * A fixed rotation for sequences that have no inherent category — the
+ * A fixed rotation for sequences that have no inherent category - the
  * "how it works" steps, for instance. Fixed rather than random so the order is
  * stable between renders and between pages.
  */

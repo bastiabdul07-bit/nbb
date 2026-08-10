@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { PageHeading } from '@/components/PageHeading'
-import { Reveal } from '@/components/motion/Reveal'
+import { Reveal, RevealWords } from '@/components/motion/Reveal'
+import { PosingHand, SparkleWord } from '@/components/brand/PoseFlourish'
 import { WhatsAppCta } from '@/components/WhatsAppCta'
 import { Accordion } from '@/components/Accordion'
 import { FAQS } from '@/data/faq'
@@ -12,11 +13,11 @@ export const metadata: Metadata = {
     'Apply, remove and care for your Nailed by B press-on nails so a set lasts and can be worn again.',
 }
 
-/** ⚠ PLACEHOLDER steps — replace with the wording from the How To highlight. */
+/** ⚠ PLACEHOLDER steps: replace with the wording from the How To highlight. */
 const APPLY = [
   'Wash and dry your hands, then push your cuticles back gently.',
   'Buff the surface of each natural nail lightly, so it is matte rather than shiny.',
-  'Wipe each nail with alcohol and let it dry completely — this is the step people skip, and it is the one that decides how long the set lasts.',
+  'Wipe each nail with alcohol and let it dry completely. This is the step people skip, and it is the one that decides how long the set lasts.',
   'Lay the sets out and match every press-on to the right finger before you glue anything.',
   'Apply glue to your natural nail and a thin layer to the press-on. Press down from the cuticle and hold for 20–30 seconds.',
   'Wait an hour before water or heat.',
@@ -32,7 +33,7 @@ const REMOVE = [
 const CARE = [
   'A drop of cuticle oil at the base of each nail, daily.',
   'Wear gloves for washing up and cleaning.',
-  'Do not use your nails as tools — no opening cans, no picking at labels.',
+  'Do not use your nails as tools: no opening cans, no picking at labels.',
   'Keep each set in its own case so the tips do not knock together.',
 ]
 
@@ -41,8 +42,16 @@ export default function HowToPage() {
     <>
       <PageHeading
         eyebrow="How to"
-        title="Apply, remove, repeat"
-        subtitle="Done properly, one set comes out of its case again and again. Most of it comes down to prep."
+        title={
+          <span className="inline-flex flex-wrap items-center gap-x-3">
+            <RevealWords text="Prep. Press." />
+            <SparkleWord>
+              <RevealWords text="Pose." delay={0.12} />
+            </SparkleWord>
+            <PosingHand className="h-[1.9em] w-auto shrink-0 text-blue-600" />
+          </span>
+        }
+        subtitle="Proper nail prep is the secret to flawless-looking and long-lasting press-ons."
       />
 
       <div className="mx-auto mt-16 max-w-7xl px-5 sm:px-8">
