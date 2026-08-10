@@ -11,7 +11,7 @@ import { ENQUIRY_MESSAGES } from '@/lib/whatsapp'
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Nailed by B has been hand-painting soft-gel press-on nails in Accra, Ghana since 2021.',
+    `Nailed by B has been hand-painting soft-gel press-on nails in Accra, Ghana since ${SITE.since}.`,
 }
 
 export default function AboutPage() {

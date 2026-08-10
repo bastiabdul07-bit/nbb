@@ -41,10 +41,12 @@ export default function HomePage() {
       />
       <Hero />
       <Marquee items={TICKER} className="mt-6 border-y border-ink/10 py-5" />
-      <Inspiration />
-      <NewDrop />
-      <ReadyToShip />
+      {/* Explain the two routes first, then lead with what ships today, spotlight
+          one of those sets, and only then open up custom work. */}
       <HowItWorks />
+      <ReadyToShip />
+      <NewDrop />
+      <Inspiration />
       <OrderOnWhatsApp />
       <Reviews />
       <Gallery />

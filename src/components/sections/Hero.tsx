@@ -58,11 +58,14 @@ export function Hero() {
             Handmade in Ghana since {SITE.since}
           </motion.span>
 
-          <h1 className="mt-6 font-display text-[13vw] font-bold leading-[0.95] tracking-[-0.03em] text-ink sm:text-6xl lg:text-7xl">
-            <RevealWords text="Press on" />
+          {/* 11vw rather than 13: this headline is half again as long as the
+              old one, and at 13vw it broke onto a third line on a 375px screen. */}
+          <h1 className="mt-6 font-display text-[11vw] font-bold leading-[0.95] tracking-[-0.03em] text-ink sm:text-6xl lg:text-7xl">
+            <RevealWords text="Nails you want" />
             <br />
+            <RevealWords text="to" delay={0.15} />
             <span className="text-blue-600">
-              <RevealWords text="perfection." delay={0.15} />
+              <RevealWords text="show off." delay={0.2} />
             </span>
           </h1>
 
@@ -89,7 +92,7 @@ export function Hero() {
                 data-cursor="hide"
                 className="group inline-flex items-center gap-2 rounded-full bg-blue-600 px-7 py-4 font-display text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-shadow hover:shadow-xl hover:shadow-blue-600/35"
               >
-                Shop the designs
+                Shop ready-made sets
                 <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </Magnetic>

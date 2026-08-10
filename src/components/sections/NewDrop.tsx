@@ -9,7 +9,8 @@ import { Magnetic } from '../motion/MagneticButton'
 import { CountUp } from '../motion/CountUp'
 import { FloatingDecor } from '../brand/Decor'
 import { ArrowIcon } from '../icons'
-import { PRODUCTS, primaryImage, productsIn } from '@/data/products'
+import { primaryImage } from '@/data/products'
+import { featuredSet } from '@/lib/featured'
 import { useReducedMotion } from '../motion/useReducedMotion'
 
 const DECOR = [
@@ -33,8 +34,7 @@ export function NewDrop() {
   const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.85, 1.05, 0.92])
   const rotate = useTransform(scrollYProgress, [0, 1], [-12, 12])
 
-  const sets = productsIn('ready-made-pressons')
-  const product = [...sets].sort((a, b) => b.priceGhs - a.priceGhs)[0] ?? PRODUCTS[0]
+  const product = featuredSet()
   if (!product) return null
 
   return (

@@ -3,24 +3,9 @@
 import { motion } from 'motion/react'
 import { SHAPES, type Shape } from '@/data/options'
 import { SPRING } from '@/lib/motion'
+import { SHAPE_PATHS } from '@/lib/nail-shapes'
 
-/**
- * Shape picker with a live SVG preview that morphs between shapes.
- *
- * All four paths deliberately use the SAME command sequence and point count
- * (M, C, C, C, Z) so the renderer can interpolate between them — mismatched
- * path grammars would snap instead of morph.
- */
-const SHAPE_PATHS: Record<Shape, string> = {
-  //         start        upper curve            tip curve             lower curve
-  Square: 'M22 92 C22 60 22 34 22 16 C22 10 30 8 40 8 C50 8 58 10 58 16 C58 34 58 60 58 92 Z',
-  Almond: 'M22 92 C22 60 24 40 30 24 C33 14 36 8 40 8 C44 8 47 14 50 24 C56 40 58 60 58 92 Z',
-  // Almond tapered to a softly squared-off tip rather than a point.
-  Almondetto: 'M22 92 C22 60 24 40 29 22 C31 13 34 10 40 10 C46 10 49 13 51 22 C56 40 58 60 58 92 Z',
-  Coffin: 'M22 92 C22 60 25 36 28 16 C29 10 33 8 40 8 C47 8 51 10 52 16 C55 36 58 60 58 92 Z',
-  Stiletto: 'M22 92 C22 60 27 38 34 20 C36 12 38 8 40 8 C42 8 44 12 46 20 C53 38 58 60 58 92 Z',
-}
-
+/** Shape picker with a live SVG preview that morphs between shapes. */
 export function NailShapePreview({ shape, className }: { shape: Shape; className?: string }) {
   return (
     <svg viewBox="0 0 80 100" className={className} aria-hidden>

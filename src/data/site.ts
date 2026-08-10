@@ -19,7 +19,11 @@ export const SITE = {
   turnaroundDays: 4,
   /** Catlog `extra_info.delivery_timeline`. */
   deliveryDays: 2,
-  since: 2021,
+  /**
+   * Trading since 2017 — earlier than the Instagram and Catlog accounts, which
+   * were both opened in 2021. Don't "correct" this back from those sources.
+   */
+  since: 2017,
   location: 'Accra, Ghana',
   address: 'Salem Estate, Malejor, Greater Accra',
   /** Catlog opening hours — the same every day. */
@@ -78,5 +82,5 @@ export const WHY_US = [
   { title: 'Handmade', body: 'Nothing is mass-produced. Every set is painted by hand in Accra.' },
   { title: 'Reusable', body: 'Cared for properly, a set comes back out of the box again and again.' },
   { title: 'Soft gel', body: 'Lighter and more flexible than acrylic, so they sit flush and feel like your own.' },
-  { title: 'Made in Ghana', body: 'Designed and hand-painted in Accra since 2021.' },
+  { title: 'Made in Ghana', body: `Designed and hand-painted in Accra since ${SITE.since}.` },
 ] as const

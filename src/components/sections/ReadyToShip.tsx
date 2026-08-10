@@ -6,6 +6,7 @@ import { ProductCard } from '../ProductCard'
 import { Reveal } from '../motion/Reveal'
 import { SectionHeading } from '../SectionHeading'
 import { ArrowIcon } from '../icons'
+import { featuredSet } from '@/lib/featured'
 
 /** How many ready-made sets to preview on the home page before sending to /shop. */
 const PREVIEW = 6
@@ -16,7 +17,12 @@ const PREVIEW = 6
  * other categories surfaced as links rather than a wall of 56 cards.
  */
 export function ReadyToShip() {
-  const sets = productsIn('ready-made-pressons').slice(0, PREVIEW)
+  // The featured set gets its own section immediately below, so keep it out of
+  // this preview rather than showing the same product twice in a row.
+  const featured = featuredSet()
+  const sets = productsIn('ready-made-pressons')
+    .filter((p) => p.slug !== featured?.slug)
+    .slice(0, PREVIEW)
   const otherCategories = CATEGORIES.filter((c) => c.key !== 'ready-made-pressons')
 
   return (
