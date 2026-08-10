@@ -1,14 +1,25 @@
 @import "tailwindcss";
 
 /*
-  Nailed by B — palette taken from the brand's own logo: a black polish bottle
+  Nailed by B — the blues come from the brand's own logo: a black polish bottle
   reading "N BY B" over a pale periwinkle and a deep royal blue blob.
-  Blue is the accent throughout; it replaces the coral of the reference design.
+
+  The rest of the palette is built around that blue rather than competing with it:
+
+    peach   — blue's direct complement, so it's the strongest pop available and
+              the one that makes the blues look bluer. Used sparingly.
+    blush   — a softened peach, for warmth without shouting.
+    lilac   — analogous to periwinkle, so it blends into the sky and reads dreamy.
+    mint    — split-complement, the cool pop; sits between sky and horizon.
+    gold    — kept from the brand for sparkle and stars.
+
+  Everything is desaturated a step or two from its pure form. That's what keeps a
+  six-colour palette elegant rather than childish: lots of hues, low chroma.
 */
 @theme {
   --color-ink: #0e0e10;
   --color-ink-soft: #3f4046;
-  --color-paper: #f7f8fb;
+  --color-paper: #f8fafd;
 
   --color-blue-50: #eef4fd;
   --color-blue-100: #dbe7fa;
@@ -19,7 +30,33 @@
   --color-blue-600: #3b5bc8;
   --color-blue-700: #2f47a0;
 
+  --color-peach-100: #fdeee1;
+  --color-peach-200: #fbdcc4;
+  --color-peach-300: #f8c8a3;
+  --color-peach-400: #f2ab7a;
+  --color-peach-600: #d97f45;
+  --color-peach-700: #b3612f;
+
+  --color-blush-100: #fdeaee;
+  --color-blush-200: #fbd5dd;
+  --color-blush-300: #f6b9c7;
+  --color-blush-500: #e8809a;
+  --color-blush-700: #b8556f;
+
+  --color-lilac-100: #f0ebfb;
+  --color-lilac-200: #ddd3f2;
+  --color-lilac-300: #c8b8e9;
+  --color-lilac-500: #9b83d6;
+  --color-lilac-700: #6f57ab;
+
+  --color-mint-100: #e3f6f0;
+  --color-mint-200: #c6ebe1;
+  --color-mint-300: #9fdccd;
+  --color-mint-500: #58bda4;
+  --color-mint-700: #358974;
+
   --color-gold: #c9a227;
+  --color-gold-soft: #e8cf87;
 
   --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -76,6 +113,32 @@ html.lenis body {
 
 .animate-drift-a { animation: drift-a 26s var(--ease-brand) infinite; }
 .animate-drift-b { animation: drift-b 32s var(--ease-brand) infinite; }
+
+/* ---------------------------------------------------------------------------
+   Clouds.
+
+   Each cloud crosses the full viewport width and is duplicated one screen-width
+   behind itself, so the pair loops seamlessly: by the time the leader exits
+   right, its twin has taken its place. Very slow, very low contrast — it should
+   register as calm rather than as something moving.
+--------------------------------------------------------------------------- */
+@keyframes cloud-drift {
+  from { transform: translate3d(-30vw, 0, 0); }
+  to   { transform: translate3d(130vw, 0, 0); }
+}
+
+.cloud {
+  position: absolute;
+  will-change: transform;
+  animation: cloud-drift linear infinite;
+}
+
+/* A soft vertical bob layered on top of the horizontal drift. */
+@keyframes cloud-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+.cloud-bob { animation: cloud-bob 9s ease-in-out infinite; }
 
 /* Frosted card, as used throughout the reference design. */
 .glass {

@@ -64,10 +64,10 @@ export function Inspiration({
         centered
       />
 
-      <div className="relative mt-24">
+      <div className="relative mt-12">
         <div
           ref={railRef}
-          className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 pt-4 sm:px-8"
+          className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 pt-2 sm:px-8"
         >
           {INSPIRATION.map((design, i) => (
             <div key={design.slug} data-card className="w-[76vw] shrink-0 snap-center sm:w-[300px]">

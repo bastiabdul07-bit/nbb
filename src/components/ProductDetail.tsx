@@ -11,6 +11,7 @@ import { AddToBagButton } from './bag/AddToBagButton'
 import { Magnetic } from './motion/MagneticButton'
 import { Reveal } from './motion/Reveal'
 import { WhatsAppIcon } from './icons'
+import { CATEGORY_ACCENT } from '@/lib/accents'
 
 export function ProductDetail({ product }: { product: Product }) {
   const [active, setActive] = useState(0)
@@ -87,7 +88,11 @@ export function ProductDetail({ product }: { product: Product }) {
           <Reveal delay={0.08}>
             <div className="flex flex-wrap items-center gap-2">
               {product.category !== 'ready-made-pressons' && (
-                <span className="rounded-full bg-blue-600/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-blue-600">
+                <span
+                  className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] ${
+                    CATEGORY_ACCENT[product.category].pill
+                  }`}
+                >
                   {categoryLabel(product.category)}
                 </span>
               )}

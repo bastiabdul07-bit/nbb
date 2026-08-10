@@ -14,9 +14,9 @@ import { useReducedMotion } from '../motion/useReducedMotion'
 
 const DECOR = [
   { className: 'left-[4%] top-[14%] h-7 w-7 text-gold', el: 'sparkle' as const, dur: 6, delay: 0.1, rotate: 0 },
-  { className: 'left-[12%] bottom-[18%] h-6 w-6 text-blue-600/70', el: 'gem' as const, dur: 7, delay: 0.3, rotate: 18 },
-  { className: 'right-[6%] top-[22%] h-9 w-9 text-ink/70', el: 'tip-almond' as const, dur: 6.5, delay: 0.2, rotate: -22 },
-  { className: 'right-[14%] bottom-[12%] h-6 w-6 text-blue-300', el: 'sparkle' as const, dur: 8, delay: 0.5, rotate: 0 },
+  { className: 'left-[12%] bottom-[18%] h-6 w-6 text-lilac-500/80', el: 'gem' as const, dur: 7, delay: 0.3, rotate: 18 },
+  { className: 'right-[6%] top-[22%] h-9 w-9 text-peach-400', el: 'tip-almond' as const, dur: 6.5, delay: 0.2, rotate: -22 },
+  { className: 'right-[14%] bottom-[12%] h-6 w-6 text-mint-500/80', el: 'sparkle' as const, dur: 8, delay: 0.5, rotate: 0 },
 ]
 
 /**

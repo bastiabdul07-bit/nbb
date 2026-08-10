@@ -28,8 +28,8 @@ export function ReadyToShip() {
         centered
       />
 
-      <div className="mx-auto mt-24 max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-x-6 gap-y-24 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto mt-14 max-w-7xl px-5 sm:px-8">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {sets.map((product, i) => (
             <Reveal key={product.slug} delay={(i % 3) * 0.07}>
               <ProductCard product={product} />

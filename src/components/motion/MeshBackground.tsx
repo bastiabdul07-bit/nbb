@@ -2,14 +2,21 @@
 
 import { motion, useMotionValue, useSpring, useTransform, useScroll } from 'motion/react'
 import { useEffect } from 'react'
+import { Clouds } from './Clouds'
 import { useFinePointer, useReducedMotion } from './useReducedMotion'
 
 /**
- * The soft blurred gradient wash the whole site sits on, in the brand's blues.
+ * The sky the whole site sits on.
  *
- * Four blurred blobs drift on long CSS keyframes (cheap, compositor-only) and
- * are additionally parallaxed by scroll and pointer position. Fixed and
- * pointer-events-none, so it never interferes with the content above it.
+ * Three layers, back to front:
+ *   1. a vertical gradient — cool blue at the top easing to a warm horizon,
+ *      which is what stops a blue page from feeling cold;
+ *   2. soft colour blooms in peach, lilac, mint and blue, drifting slowly and
+ *      parallaxing with scroll and pointer. These are the pops of colour, kept
+ *      heavily blurred so they read as light rather than as shapes;
+ *   3. drifting clouds.
+ *
+ * Fixed and pointer-events-none, so it never interferes with content above it.
  */
 export function MeshBackground() {
   const reduced = useReducedMotion()
@@ -41,25 +48,33 @@ export function MeshBackground() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      {/* Base wash so the blobs always sit on something warm rather than pure white. */}
-      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_-10%,#ffffff_0%,#f2f5fc_45%,#e8eefa_100%)]" />
+      {/* Sky: cool at the top, warming toward the horizon. */}
+      <div className="absolute inset-0 bg-[linear-gradient(178deg,#dbe9fb_0%,#eaf1fd_28%,#f6f7fc_58%,#fdf1e8_88%,#fdeee1_100%)]" />
 
+      {/* Colour blooms. Blurred past recognition on purpose — they tint the
+          light rather than sitting on the page as shapes. */}
       <motion.div
-        style={{ x: near, y: nearY, top: '-10%', left: '-5%' }}
-        className="mesh-blob animate-drift-a h-[52vw] w-[52vw] bg-blue-300/55"
+        style={{ x: near, y: nearY, top: '-12%', left: '-6%' }}
+        className="mesh-blob animate-drift-a h-[52vw] w-[52vw] bg-blue-300/50"
       />
       <motion.div
-        style={{ x: far, y: farY, top: '18%', right: '-12%' }}
-        className="mesh-blob animate-drift-b h-[46vw] w-[46vw] bg-blue-600/22"
+        style={{ x: far, y: farY, top: '8%', right: '-10%' }}
+        className="mesh-blob animate-drift-b h-[42vw] w-[42vw] bg-lilac-300/45"
       />
       <motion.div
-        style={{ x: near, y: scrollShift, bottom: '-18%', left: '18%' }}
-        className="mesh-blob animate-drift-b h-[48vw] w-[48vw] bg-blue-200/60"
+        style={{ x: near, y: scrollShift, top: '46%', left: '-8%' }}
+        className="mesh-blob animate-drift-b h-[40vw] w-[40vw] bg-mint-200/45"
       />
       <motion.div
-        style={{ x: far, y: farY, top: '52%', left: '38%' }}
-        className="mesh-blob animate-drift-a h-[30vw] w-[30vw] bg-white/70"
+        style={{ x: far, y: farY, bottom: '-14%', right: '4%' }}
+        className="mesh-blob animate-drift-a h-[48vw] w-[48vw] bg-peach-300/50"
       />
+      <motion.div
+        style={{ x: near, y: nearY, bottom: '2%', left: '26%' }}
+        className="mesh-blob animate-drift-b h-[30vw] w-[30vw] bg-blush-200/45"
+      />
+
+      <Clouds />
 
       {/* A whisper of grain stops the large blurred areas from banding. */}
       <div

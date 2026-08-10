@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react'
 import { CATEGORIES, PRODUCTS, type CategoryKey } from '@/data/products'
 import { ProductCard } from '../ProductCard'
 import { SPRING } from '@/lib/motion'
+import { CATEGORY_ACCENT } from '@/lib/accents'
 
 type Filter = CategoryKey | 'all'
 
@@ -54,13 +55,20 @@ export function ShopGrid() {
                   <motion.span
                     layoutId="category-pill"
                     transition={SPRING}
-                    className="absolute inset-0 rounded-full bg-ink"
+                    // Each category carries its own hue into the selected pill.
+                    className={`absolute inset-0 rounded-full ${
+                      t.key === 'all' ? 'bg-ink' : CATEGORY_ACCENT[t.key].solid
+                    }`}
                   />
                 )}
-                <span className={`relative flex items-center gap-1.5 ${active ? 'text-white' : 'text-ink-soft'}`}>
+                <span
+                  className={`relative flex items-center gap-1.5 ${
+                    active ? 'text-white' : t.key === 'all' ? 'text-ink-soft' : CATEGORY_ACCENT[t.key].text
+                  }`}
+                >
                   {t.emoji && <span aria-hidden>{t.emoji}</span>}
                   {t.label}
-                  <span className={active ? 'text-white/60' : 'text-ink-soft/50'}>
+                  <span className={active ? 'text-white/60' : 'opacity-50'}>
                     {counts.get(t.key) ?? 0}
                   </span>
                 </span>
@@ -74,8 +82,8 @@ export function ShopGrid() {
         </p>
       </div>
 
-      <div className="mx-auto mt-16 max-w-7xl px-5 sm:px-8">
-        <motion.div layout className="grid gap-x-6 gap-y-24 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto mt-10 max-w-7xl px-5 sm:px-8">
+        <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           <AnimatePresence mode="popLayout">
             {visible.map((product) => (
               <motion.div

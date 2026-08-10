@@ -5,6 +5,7 @@ import { HOW_IT_WORKS } from '@/data/site'
 import { SectionHeading } from '../SectionHeading'
 import { useReducedMotion } from '../motion/useReducedMotion'
 import { SPRING } from '@/lib/motion'
+import { accentAt } from '@/lib/accents'
 
 /**
  * Step icons, drawn as raw path data so each stroke can be animated with
@@ -75,7 +76,14 @@ function StepCard({
           className="pointer-events-none absolute inset-y-0 left-0 w-1/2 skew-x-12 bg-gradient-to-r from-transparent via-white/55 to-transparent"
         />
 
-        <span className="font-display text-[11px] font-bold tracking-[0.2em] text-blue-600">
+        {/* Each step takes the next hue in the rotation, so the four cards
+            read as a sequence rather than four identical blue boxes. */}
+        <span
+          className={`inline-flex w-fit items-center gap-2 rounded-full px-3 py-1 font-display text-[11px] font-bold tracking-[0.2em] ${
+            accentAt(index).pill
+          }`}
+        >
+          <span className={`h-1.5 w-1.5 rounded-full ${accentAt(index).dot}`} />
           {step.step}
         </span>
 

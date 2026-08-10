@@ -109,12 +109,17 @@ export function FloatingDecor({ specs }: { specs: readonly FloatSpec[] }) {
   )
 }
 
-/** Preset scatter for the hero. */
+/**
+ * Preset scatter for the hero. Deliberately spread across the palette — one
+ * element per hue — so the colour reads as intentional rather than as a blue
+ * page with stray accents.
+ */
 export const HERO_DECOR: readonly FloatSpec[] = [
   { className: 'left-[6%] top-[18%] h-10 w-10 text-blue-600/80', el: 'tip-almond', dur: 6, delay: 0.1, rotate: -18 },
-  { className: 'left-[14%] bottom-[16%] h-7 w-7 text-blue-300', el: 'gem', dur: 7.5, delay: 0.35, rotate: 12 },
+  { className: 'left-[14%] bottom-[16%] h-7 w-7 text-lilac-500/85', el: 'gem', dur: 7.5, delay: 0.35, rotate: 12 },
   { className: 'right-[8%] top-[12%] h-8 w-8 text-gold', el: 'sparkle', dur: 5.5, delay: 0.2, rotate: 0 },
-  { className: 'right-[16%] bottom-[22%] h-11 w-11 text-ink/85', el: 'tip-coffin', dur: 6.8, delay: 0.5, rotate: 24 },
-  { className: 'left-[46%] top-[6%] h-6 w-6 text-blue-600/70', el: 'sparkle', dur: 8, delay: 0.65, rotate: 0 },
+  { className: 'right-[16%] bottom-[22%] h-11 w-11 text-peach-400', el: 'tip-coffin', dur: 6.8, delay: 0.5, rotate: 24 },
+  { className: 'left-[46%] top-[6%] h-6 w-6 text-mint-500/80', el: 'sparkle', dur: 8, delay: 0.65, rotate: 0 },
+  { className: 'left-[2%] top-[52%] h-6 w-6 text-blush-300', el: 'gem', dur: 6.4, delay: 0.9, rotate: -8 },
   { className: 'right-[38%] bottom-[8%] h-9 w-9', el: 'bottle', dur: 7, delay: 0.8, rotate: -12 },
 ]
